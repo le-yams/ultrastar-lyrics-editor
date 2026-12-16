@@ -41,7 +41,7 @@ npx jest tests/lyricsSynchronizer.test.js   # Run a single test file
 
 **Public directory:** `src/public/` contains shared static assets (`icon.svg`) copied verbatim to `dist/` without Vite processing. Referenced via absolute paths (`/icon.svg`). It also holds `_headers`, the Cloudflare Pages headers file (`noindex` on `*.pages.dev`).
 
-**Deployment:** pushes to `master` deploy `dist/` twice in parallel (`.github/workflows/deploy.yaml`, environment `prod`): to the IONOS hosting over SFTP, and to the Cloudflare Pages project `ultrastar` with `wrangler pages deploy`. Pull requests get a Pages preview at `<branch>.ultrastar.pages.dev` (`pr.yaml`). Both use the `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` repository secrets. `src/404.html` must stay at the root: without it, Pages serves `index.html` with a 200 for any unknown URL.
+**Deployment:** pushes to `master` deploy `dist/` twice in parallel (`.github/workflows/deploy.yaml`, environment `prod`): to the IONOS hosting over SFTP, and to the Cloudflare Pages project `ultrastar` with `wrangler pages deploy`. Pull requests get a Pages preview at `pr-<number>.ultrastar.pages.dev` (`pr.yaml`, environment `preview`). Both read `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` from environment secrets, never repository secrets: the Pages token can deploy to production, so it stays behind the environments' required approval. `src/404.html` must stay at the root: without it, Pages serves `index.html` with a 200 for any unknown URL.
 
 **Module dependency flow (Lyrics Editor):**
 ```
