@@ -53,7 +53,7 @@ jobs:
           node-version: '22'
 
       # A branch name that can never be the production branch, so this is always
-      # a preview deployment, served at pr-<number>.ultrastar.pages.dev.
+      # a preview deployment, served at pr-<number>.ultrastar-ag7.pages.dev.
       - name: Deploy preview to Cloudflare Pages
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
