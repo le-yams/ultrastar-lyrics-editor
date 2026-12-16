@@ -15,6 +15,7 @@ export default defineConfig({
     rollupOptions: {
       input: {
         main: resolve(__dirname, 'src/index.html'),
+        notFound: resolve(__dirname, 'src/404.html'),
         'lyrics-editor': resolve(__dirname, 'src/lyrics-editor/index.html'),
         'timings-editor': resolve(__dirname, 'src/timings-editor/index.html'),
       },
