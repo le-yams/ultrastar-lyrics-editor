@@ -1,0 +1,8 @@
+# Cloudflare Pages headers (ignored by the IONOS hosting).
+# Keep the *.pages.dev addresses (production and previews) out of search engines;
+# the custom domain is not matched by these rules.
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex
+
+https://:version.:project.pages.dev/*
+  X-Robots-Tag: noindex
